@@ -1,0 +1,36 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:RepasoApp.ViewModels"
+             xmlns:asyncImageLoader="clr-namespace:AsyncImageLoader;assembly=AsyncImageLoader.Avalonia"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="RepasoApp.Views.MainView"
+             x:DataType="vm:MainViewModel">
+  <Design.DataContext>
+    <!-- This only sets the DataContext for the previewer in an IDE,
+         to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+    <vm:MainViewModel />
+  </Design.DataContext>
+
+  <StackPanel>
+      <Button Content="MOSTRAR USUARIOS" Command="{Binding ObtenerUsuariosAsyncCommand}"></Button>
+      <ListBox Name="ListBoxUsuario" ItemsSource="{Binding ListaUsuarios}">
+          <ListBox.ItemTemplate>
+              <DataTemplate>
+                  <StackPanel Width="220">
+                      <Image Width="120" Height="120" asyncImageLoader:ImageLoader.Source="{Binding ImageUrl}"/>
+                      <TextBlock Text="{Binding Email}"/>
+                      <TextBlock Text="{Binding Nombre}"/>
+                  </StackPanel>
+              </DataTemplate>
+          </ListBox.ItemTemplate>
+          
+      </ListBox>
+      <Button Content="LOGIN" Command="{Binding LoginUsuariosCommand}" CommandParameter="{Binding ElementName=ListBoxUsuario,Path= SelectedItem}"></Button>
+      <Button Content="REGISTRAR CON GOOGLE " Command="{Binding RegisterUserCommand}"/>
+      <!--<Image Source="{Binding ImageURL}" ></Image>-->
+      <Button Content="CREAR PRODUCTO" Command="{Binding CreatProductoCommand}"></Button>
+      <Button Content="OBTENER PRODUCTOS" Command="{Binding ObtenerProductosCommand}"></Button>
+  </StackPanel>
+</UserControl>
